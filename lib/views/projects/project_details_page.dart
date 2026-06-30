@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/views/projects/widgets/YoutubePlayerWidget.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../services/responsive_helper.dart';
 import '../widgets/animated_background.dart';
 
@@ -32,6 +34,122 @@ class _ProjectDetailPageState extends State<ProjectDetailPage>
     _glowController.dispose();
     super.dispose();
   }
+  Widget _buildLinkButtons(Map<String, dynamic> project) {
+    final googlePlay = project['googlePlay'];
+    final appStore = project['appStore'];
+    final liveDemo = project['liveDemo'];
+    final sourceCode = project['sourceCode'];
+
+    final buttons = <Widget>[];
+
+    if (googlePlay != null) {
+      buttons.add(_buildLinkButton(
+        Icons.android,
+        'Google Play',
+        googlePlay,
+        const Color(0xFF3DDC84), // 🟢 Google Play green
+      ));
+    }
+    if (appStore != null) {
+      buttons.add(_buildLinkButton(
+        Icons.apple,
+        'App Store',
+        appStore,
+        const Color(0xFF0D96F6), // 🔵 App Store blue
+      ));
+    }
+    if (liveDemo != null) {
+      buttons.add(_buildLinkButton(
+        Icons.play_circle_fill_rounded,
+        'Live Demo',
+        liveDemo,
+        const Color(0xFFFF3B30),
+        isLiveDemo: true, // 👈 new flag
+      ));
+    }
+    if (sourceCode != null) {
+      buttons.add(_buildLinkButton(
+        Icons.code_rounded,
+        'Source Code',
+        sourceCode,
+        const Color(0xFF6C63FF), // 🟣 Bright purple for visibility
+      ));
+    }
+
+    return Wrap(
+      spacing: 12,
+      runSpacing: 12,
+      alignment: WrapAlignment.start,
+      children: buttons,
+    );
+  }
+
+  Widget _buildLinkButton(
+      IconData icon, String label, String url, Color color, {bool isLiveDemo = false}) {
+    return InkWell(
+      onTap: () async {
+        if (isLiveDemo) {
+          _showLiveDemoPopup(url); // 👈 show video popup
+        } else if (await canLaunchUrl(Uri.parse(url))) {
+          await launchUrl(Uri.parse(url),
+              mode: LaunchMode.externalApplication);
+        }
+      },
+      borderRadius: BorderRadius.circular(12),
+      hoverColor: color.withOpacity(0.1),
+      splashColor: color.withOpacity(0.2),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: color, width: 1.5),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: color, size: 20),
+            const SizedBox(width: 8),
+            Text(
+              label,
+              style: TextStyle(
+                color: color,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+
+  void _showLiveDemoPopup(String url) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (context) {
+        return Dialog(
+          backgroundColor: Colors.black.withOpacity(0.9),
+          insetPadding: const EdgeInsets.all(20),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          child: AspectRatio(
+            aspectRatio: 16 / 9,
+            child: YoutubePlayerWidget(url: url),
+          ),
+        );
+      },
+    ).then((_) {
+      // Stop the video after closing
+      FocusScope.of(context).unfocus();
+    });
+  }
+
+
+
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +173,8 @@ class _ProjectDetailPageState extends State<ProjectDetailPage>
                     const SizedBox(height: 40),
                     _buildFeatures(project['title']),
                     const SizedBox(height: 50),
-                    _buildActionButtons(),
+                    _buildLinkButtons(widget.project),
+
                   ],
                 ),
               ),

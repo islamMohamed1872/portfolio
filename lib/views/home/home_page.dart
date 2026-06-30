@@ -78,27 +78,52 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
   // 🔹 HERO SECTION
   Widget _buildHeroSection() {
+    final isMobile = Responsive.isMobile(context);
+
     return SizedBox(
       height: MediaQuery.of(context).size.height,
       child: Stack(
+        fit: StackFit.expand,
         children: [
-          AnimatedBuilder(
-            animation: _rotateController,
-            builder: (context, child) {
-              return Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      Color(0xFF0A0E27), // Deep navy blue
-                      Color(0xFF141A35), // Slightly lighter
-                    ],
+          // 🌀 Animated particles background
+          const ParticlesBackground(child: SizedBox()),
+
+          // 🎨 Dark gradient overlay for consistency
+          Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color(0xFF0A0E27),
+                  Color(0xFF141A35),
+                ],
+              ),
+            ),
+          ),
+
+          // 🖼️ Logo in the background (softly visible)
+          Positioned(
+            top: 20,
+            left: 20,
+            child: IgnorePointer(
+              child: Center(
+                child: Opacity(
+                  opacity: 0.3, // control visibility (0.05–0.15 looks elegant)
+                  child: Transform.scale(
+                    scale: isMobile ? 1.8 : 2.5,
+                    child: Image.asset(
+                      "assets/images/logo.png", // your logo path
+                      width: 30,
+                      height: 30,
+                    ),
                   ),
                 ),
-              );
-            },
+              ),
+            ),
           ),
+
+          // 👤 Foreground content (profile, name, buttons)
           Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -108,7 +133,8 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                   animation: _floatController,
                   builder: (context, child) {
                     return Transform.translate(
-                      offset: Offset(0, math.sin(_floatController.value * math.pi * 2) * 20),
+                      offset: Offset(
+                          0, math.sin(_floatController.value * math.pi * 2) * 20),
                       child: child,
                     );
                   },
@@ -120,7 +146,8 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF00B4AB).withOpacity(_glowController.value * 0.5),
+                              color: const Color(0xFF00B4AB)
+                                  .withOpacity(_glowController.value * 0.5),
                               blurRadius: 50 + _glowController.value * 20,
                               spreadRadius: 15 + _glowController.value * 5,
                             ),
@@ -130,52 +157,61 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                       );
                     },
                     child: Container(
-                    width: 200,
-                    height: 200,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF02569B), Color(0xFF00B4AB)],
+                      width: 200,
+                      height: 200,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFF02569B), Color(0xFF00B4AB)],
+                        ),
+                        border: Border.all(
+                            color: Colors.white.withOpacity(0.2), width: 3),
                       ),
-                      border: Border.all(color: Colors.white.withOpacity(0.2), width: 3),
-                    ),
-                    child: ClipOval(
-                      child: Image.asset(
-                        "assets/images/my_image.jpeg",
-                        fit: BoxFit.cover, // ensures it fills the circle nicely
+                      child: ClipOval(
+                        child: Image.asset(
+                          "assets/images/my_image.jpeg",
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                   ),
-
-            ),
                 ),
                 const SizedBox(height: 40),
-                // Text Animations
+
+                // 🔹 Text Animation (Name + Role)
                 TweenAnimationBuilder(
                   duration: const Duration(seconds: 2),
                   tween: Tween<double>(begin: 0, end: 1),
-                  builder: (context, double value, child) {
+                  builder: (context, value, child) {
                     return Opacity(
                       opacity: value,
-                      child: Transform.translate(offset: Offset(0, 50 * (1 - value)), child: child),
+                      child: Transform.translate(
+                        offset: Offset(0, 50 * (1 - value)),
+                        child: child,
+                      ),
                     );
                   },
                   child: Column(
                     children: [
-                      Text(
-                        'Islam Mohamed',
-                        style: TextStyle(
-                          fontSize: Responsive.isMobile(context) ? 36 : 56,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                          letterSpacing: 1.5,
+                      ShaderMask(
+                        shaderCallback: (bounds) => const LinearGradient(
+                          colors: [Color(0xFF00B4AB), Color(0xFF02569B)],
+                        ).createShader(bounds),
+                        child: Text(
+                          'Islam Mohamed',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: isMobile ? 30 : 56,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 15),
                       Text(
                         'Flutter Developer',
                         style: TextStyle(
-                          fontSize: Responsive.isMobile(context) ? 16 : 22,
+                          fontSize: isMobile ? 16 : 22,
                           color: Colors.white70,
                           letterSpacing: 1,
                         ),

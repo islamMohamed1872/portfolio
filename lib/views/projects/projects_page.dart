@@ -33,7 +33,7 @@ class _ProjectsPageState extends State<ProjectsPage>
 
   @override
   Widget build(BuildContext context) {
-    // ✅ Your real Flutter projects
+
     final projects = [
       {
         'title': 'Enaya - عناية',
@@ -41,13 +41,21 @@ class _ProjectsPageState extends State<ProjectsPage>
         'A health and beauty services app that allows users to explore, book, and manage appointments with clinics and professionals. Built with Flutter, Firebase, APIs, and Clean Architecture.',
         'image': 'assets/images/enaya.jpeg',
         'color': const Color(0xFFFF6B9D),
+        'googlePlay': 'https://play.google.com/store/apps/details?id=com.afaqalspl.hakema',
+        'appStore': null, // Not yet published
+        'liveDemo': null,
+        'sourceCode': null,
       },
       {
         'title': 'Mostakeetm - مستقيم',
         'desc':
         'Read & listen to the Holy Quran, track prayer times, and mark reading progress. Built with Flutter, Clean Architecture, Firebase, and APIs.',
         'image': 'assets/images/mostakeem.jpeg',
-        'color': const Color(0xFF00B4AB)
+        'color': const Color(0xFF00B4AB),
+        'googlePlay': 'https://play.google.com/store/apps/details?id=com.afaqalspl.moshaf',
+        'appStore': 'https://apps.apple.com/eg/app/mostakeem-%D9%85%D8%B3%D8%AA%D9%82%D9%8A%D9%85/id6754695857',
+        'liveDemo': 'https://www.youtube.com/watch?v=C9CXcm7krk8',
+        'sourceCode': null,
       },
       {
         'title': 'Perto Bank',
@@ -55,41 +63,65 @@ class _ProjectsPageState extends State<ProjectsPage>
         'A modern banking interface concept built with Flutter, featuring clean UI, transaction history, and account insights. Focused on performance and responsive design.',
         'image': 'assets/images/petro_bank.jpeg',
         'color': const Color(0xFF141A35),
+        'googlePlay': null,
+        'appStore': null,
+        'liveDemo': null,
+        'sourceCode': null,
       },
       {
         'title': 'Spana - Home Services',
         'desc':
         'A full home services app using Flutter, Firebase Authentication, Firestore, Realtime DB, and Clean Architecture.',
         'image': 'assets/images/spana.jpeg',
-        'color': const Color(0xFF02569B)
+        'color': const Color(0xFF02569B),
+        'googlePlay': null,
+        'appStore': null,
+        'liveDemo': null,
+        'sourceCode': null,
       },
       {
         'title': 'Arabic Journey',
         'desc':
         'Interactive app that teaches Arabic letters and vowels using audio, animations, and Firebase backend. Built with Flutter & Cubit.',
         'image': 'assets/images/arabic_journey.jpeg',
-        'color': const Color(0xFF64FFDA)
+        'color': const Color(0xFF64FFDA),
+        'googlePlay': null,
+        'appStore': null,
+        'liveDemo': null,
+        'sourceCode': null,
       },
       {
         'title': 'Coffee Shop System',
         'desc':
         'E-commerce style coffee app with admin panel for products and user moderation using Flutter & Firebase.',
         'image': 'assets/images/coffee_app.jpeg',
-        'color': const Color(0xFFFFA07A)
+        'color': const Color(0xFFFFA07A),
+        'googlePlay': null,
+        'appStore': null,
+        'liveDemo': null,
+        'sourceCode': null,
       },
       {
         'title': 'Cairo City Center Hotel',
         'desc':
         'Desktop hotel management app for handling reservations, finance, and accounting. Built with Flutter & Firebase.',
         'image': 'assets/images/hotel_app.jpeg',
-        'color': const Color(0xFF8E0303)
+        'color': const Color(0xFF8E0303),
+        'googlePlay': null,
+        'appStore': null,
+        'liveDemo': null,
+        'sourceCode': null,
       },
       {
         'title': 'Employee Scheduling System',
         'desc':
         'Desktop app managing employees, tasks, and departments using Flutter, APIs, and Clean Architecture.',
         'image': 'assets/images/schedule_app.jpeg',
-        'color': const Color(0xFF4CAF50)
+        'color': const Color(0xFF4CAF50),
+        'googlePlay': null,
+        'appStore': null,
+        'liveDemo': null,
+        'sourceCode': null,
       },
     ];
 

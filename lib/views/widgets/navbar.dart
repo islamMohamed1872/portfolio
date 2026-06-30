@@ -36,9 +36,11 @@ class _AnimatedNavBarState extends State<AnimatedNavBar>
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+
     return Container(
       margin: const EdgeInsets.all(20),
-      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(35),
         color: const Color(0xFF141A35).withOpacity(0.8),
@@ -51,24 +53,30 @@ class _AnimatedNavBarState extends State<AnimatedNavBar>
           ),
         ],
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _buildNavItem(Icons.home_rounded, 'Home', 0),
-          _buildNavItem(Icons.person_rounded, 'Profile', 1),
-          _buildNavItem(Icons.work_rounded, 'Projects', 2),
-          _buildNavItem(Icons.mail_rounded, 'Contact', 3),
-        ],
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildNavItem(Icons.home_rounded, 'Home', 0, screenWidth),
+            _buildNavItem(Icons.person_rounded, 'Profile', 1, screenWidth),
+            _buildNavItem(Icons.work_rounded, 'Projects', 2, screenWidth),
+            _buildNavItem(Icons.mail_rounded, 'Contact', 3, screenWidth),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildNavItem(IconData icon, String label, int index) {
+  Widget _buildNavItem(
+      IconData icon, String label, int index, double screenWidth) {
+    final isMobile = screenWidth < 600;
     final isSelected = widget.currentIndex == index;
     final isHovered = _hoveredIndex == index;
 
-    final baseColor = const Color(0xFF00B4AB);
-    final secondaryColor = const Color(0xFF02569B);
+    const baseColor = Color(0xFF00B4AB);
+    const secondaryColor = Color(0xFF02569B);
 
     return MouseRegion(
       onEnter: (_) => setState(() => _hoveredIndex = index),
@@ -82,15 +90,15 @@ class _AnimatedNavBarState extends State<AnimatedNavBar>
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 300),
           curve: Curves.easeInOut,
-          margin: const EdgeInsets.symmetric(horizontal: 8),
+          margin: const EdgeInsets.symmetric(horizontal: 6),
           padding: EdgeInsets.symmetric(
-            horizontal: isSelected ? 22 : 14,
-            vertical: 12,
+            horizontal: isSelected ? 20 : 14,
+            vertical: 10,
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(25),
             gradient: isSelected
-                ? LinearGradient(colors: [baseColor, secondaryColor])
+                ? const LinearGradient(colors: [baseColor, secondaryColor])
                 : isHovered
                 ? LinearGradient(colors: [
               baseColor.withOpacity(0.4),
@@ -112,27 +120,24 @@ class _AnimatedNavBarState extends State<AnimatedNavBar>
           ),
           child: Row(
             children: [
-              Icon(
-                icon,
-                color: Colors.white,
-                size: 24,
-              ),
-              AnimatedSize(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeInOut,
-                child: isSelected
-                    ? Padding(
-                  padding: const EdgeInsets.only(left: 8),
-                  child: Text(
-                    label,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
+              Icon(icon, color: Colors.white, size: isMobile ? 22 : 24),
+              if (!isMobile)
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeInOut,
+                  child: isSelected
+                      ? Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: Text(
+                      label,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                )
-                    : const SizedBox.shrink(),
-              ),
+                  )
+                      : const SizedBox.shrink(),
+                ),
             ],
           ),
         ),
